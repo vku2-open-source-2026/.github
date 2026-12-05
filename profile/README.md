@@ -5,9 +5,9 @@
 
 Junctura giúp các đơn vị xử lý chung một hồ sơ và chỉ chia sẻ phần dữ liệu được cấp quyền. **DX-OS** kiểm quyền và ghi nhật ký, **Workspace** giao việc theo vai, còn bộ **Y tế** minh họa cách dùng lại nền tảng.
 
-**[Xem demo](https://github.com/vku2-open-source-2026/junctura-workspace/blob/95d198e4d99d5657753d38a3bcc5d5c7feb2a517/evidence/20261130T181036Z/run-health.md)** · **[Dựng bản phát hành](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.3.0/docs/SUITE.md)** · **[Đối chiếu đề OLP](https://github.com/vku2-open-source-2026/junctura-dxos/blob/v0.5.1/docs/OLP_REQUIREMENTS.md#đối-chiếu-nhanh-tiếng-việt)**
+**[Xem demo](https://github.com/vku2-open-source-2026/junctura-workspace/blob/95d198e4d99d5657753d38a3bcc5d5c7feb2a517/evidence/20261130T181036Z/run-health.md)** · **[Dựng bản phát hành](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.6.0/docs/SUITE.md)** · **[Đối chiếu đề OLP](https://github.com/vku2-open-source-2026/junctura-dxos/blob/v0.6.0/docs/OLP_REQUIREMENTS.md#đối-chiếu-nhanh-tiếng-việt)**
 
-**Suite 2026.12** dùng DX-OS `v0.5.1`, Workspace `v0.2.1`, Health `v0.3.0` chứa pack `health@0.2.0`, và năm ứng dụng `v0.3.1`. [Bản phát hành Suite và kết quả kiểm](https://github.com/vku2-open-source-2026/junctura-health/releases/tag/v0.3.0) · [Manifest ghim phiên bản](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.3.0/suite.json)
+**Suite `v0.6.0`** dùng cùng tag nguồn cho tám repo. Gói ngành đi kèm là `health@0.2.0`. [Bản phát hành Suite](https://github.com/vku2-open-source-2026/junctura-health/releases/tag/v0.6.0) · [Manifest ghim phiên bản](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.6.0/suite.json)
 
 ## Junctura hoạt động thế nào
 
@@ -35,7 +35,7 @@ Trạm y tế mở hồ sơ → bệnh viện nhận việc, tiếp nhận và k
 
 **Đã kiểm trên môi trường riêng ngày 30/11/2026, pack Health `0.1.0`.** Ca mẫu hoàn tất đủ ba bước và kiểm tra chuỗi nhật ký đạt. [Biên bản nghiệm thu](https://github.com/vku2-open-source-2026/junctura-workspace/blob/95d198e4d99d5657753d38a3bcc5d5c7feb2a517/evidence/20261130T181036Z/run-health.md)
 
-[Clinic → Hospital](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.3.0/docs/SUITE.md#luồng-chuyển-tuyến-để-demo) là kịch bản riêng. Hospital tra phiếu do Clinic lập bằng mã người bệnh và mã phiếu. Hồ sơ Workspace được mở trực tiếp trong Workspace.
+[Clinic → Hospital](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.6.0/docs/SUITE.md#luồng-chuyển-tuyến-để-demo) là kịch bản riêng. Hospital tra phiếu do Clinic lập bằng mã người bệnh và mã phiếu. Hồ sơ Workspace được mở trực tiếp trong Workspace.
 
 ## Kho mã nguồn
 
@@ -55,7 +55,7 @@ Trạm y tế mở hồ sơ → bệnh viện nhận việc, tiếp nhận và k
 
 | Repo | Làm gì | Bắt đầu |
 | --- | --- | --- |
-| [Health](https://github.com/vku2-open-source-2026/junctura-health) | Tích hợp Suite, cung cấp pack, hợp đồng và dữ liệu giả lập. | [Hướng dẫn Suite](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.3.0/docs/SUITE.md) |
+| [Health](https://github.com/vku2-open-source-2026/junctura-health) | Tích hợp Suite, cung cấp pack, hợp đồng và dữ liệu giả lập. | [Hướng dẫn Suite](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.6.0/docs/SUITE.md) |
 | [Clinic](https://github.com/vku2-open-source-2026/junctura-clinic) | Tiếp đón, khám và lập phiếu chuyển tuyến tại trạm. | [Bắt đầu nhanh](https://github.com/vku2-open-source-2026/junctura-clinic#bắt-đầu-nhanh) |
 | [Hospital](https://github.com/vku2-open-source-2026/junctura-hospital) | Tra phiếu, tiếp nhận, khám và kê đơn. | [Dựng từ mã nguồn](https://github.com/vku2-open-source-2026/junctura-hospital#build-từ-mã-nguồn) |
 | [MyHealth](https://github.com/vku2-open-source-2026/junctura-myhealth) | Người bệnh quản lý đồng thuận và xem lịch sử truy cập. | [Bắt đầu nhanh](https://github.com/vku2-open-source-2026/junctura-myhealth#bắt-đầu-nhanh) |
@@ -64,4 +64,4 @@ Trạm y tế mở hồ sơ → bệnh viện nhận việc, tiếp nhận và k
 
 ## Đóng góp
 
-Mã nguồn Junctura dùng [Apache License 2.0](../LICENSE). Xem [hướng dẫn đóng góp](https://github.com/vku2-open-source-2026/junctura-dxos/blob/main/CONTRIBUTING.md) và mở issue ở repo tương ứng trong bảng. Mỗi repo có `THIRD-PARTY.md` ghi giấy phép phụ thuộc.
+Mã nguồn Junctura dùng [Apache License 2.0](../LICENSE). Xem [hướng dẫn đóng góp](https://github.com/vku2-open-source-2026/junctura-dxos/blob/main/CONTRIBUTING.md) và mở issue ở repo tương ứng trong bảng. Xem [giấy phép đi cùng bản web và nguồn dữ liệu mẫu](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.6.0/docs/SUITE.md#mã-nguồn-và-giấy-phép-của-bản-phân-phối).
