@@ -7,7 +7,7 @@ Junctura giúp các đơn vị xử lý chung một hồ sơ và chỉ chia sẻ
 
 **[Xem demo](https://github.com/vku2-open-source-2026/junctura-workspace/blob/95d198e4d99d5657753d38a3bcc5d5c7feb2a517/evidence/20261130T181036Z/run-health.md)** · **[Dựng bản phát hành](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.2.0/docs/SUITE.md)** · **[Đối chiếu đề OLP](https://github.com/vku2-open-source-2026/junctura-dxos/blob/main/docs/OLP_REQUIREMENTS.md#đối-chiếu-nhanh-tiếng-việt)**
 
-Dùng [manifest đi kèm bản Health `v0.2.0`](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.2.0/suite.json) để chọn đúng các bản tải về. [Bộ ứng viên đã dựng thử](https://github.com/vku2-open-source-2026/junctura-health/blob/5f76dede99067c27c73e3d69fee834c73f6912d2/docs/SUITE.md) có bộ phiên bản riêng và đang chờ phát hành.
+[DX-OS `v0.5.0`](https://github.com/vku2-open-source-2026/junctura-dxos/releases/tag/v0.5.0) là bản phát hành hiện tại của Core. Khi dựng cả Suite, dùng các phiên bản trong [manifest Health `v0.2.0`](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.2.0/suite.json), ghim Core `v0.3.0` cho đợt phát hành đó. [Bộ Suite ứng viên đã dựng thử](https://github.com/vku2-open-source-2026/junctura-health/blob/5f76dede99067c27c73e3d69fee834c73f6912d2/docs/SUITE.md) dùng Core `v0.5.1` và đang chờ phát hành.
 
 ## Junctura hoạt động thế nào
 
