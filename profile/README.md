@@ -3,29 +3,65 @@
 
 # Junctura
 
-Junctura là hệ điều hành doanh nghiệp số nguồn mở. **DX-OS** xác thực và kiểm quyền, quản lý bản ghi và tệp, điều phối quy trình và ghi nhật ký. **Workspace** dùng các API của DX-OS để biến quy trình thành việc có người và đơn vị phụ trách. **Junctura Health** cung cấp gói Y tế, hợp đồng dùng chung và dữ liệu giả lập cho năm ứng dụng chuyên môn.
+Junctura giúp các đơn vị xử lý chung một hồ sơ và chỉ chia sẻ phần dữ liệu được cấp quyền. **DX-OS** kiểm quyền và ghi nhật ký, **Workspace** giao việc theo vai, còn bộ **Y tế** minh họa cách dùng lại nền tảng.
 
-## Bắt đầu
+**[Xem demo](https://github.com/vku2-open-source-2026/junctura-workspace/blob/95d198e4d99d5657753d38a3bcc5d5c7feb2a517/evidence/20261130T181036Z/run-health.md)** · **[Dựng bản phát hành](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.2.0/docs/SUITE.md)** · **[Đối chiếu đề OLP](https://github.com/vku2-open-source-2026/junctura-dxos/blob/main/docs/OLP_REQUIREMENTS.md#đối-chiếu-nhanh-tiếng-việt)**
 
-1. Dựng [DX-OS](https://github.com/vku2-open-source-2026/junctura-dxos#bắt-đầu-nhanh) và chạy `npm run healthcheck`. Console giúp kiểm tra ứng dụng, quyền, lượt chạy và nhật ký.
-2. Dựng [Workspace](https://github.com/vku2-open-source-2026/junctura-workspace/blob/main/docs/RUNBOOK.md). Với pack Health, trạm y tế mở hồ sơ, bệnh viện tiếp nhận và khám, rồi trạm phản hồi. Dùng cùng mã hồ sơ để đối soát sự kiện trong Core.
-3. Dùng [hướng dẫn dựng Suite Y tế](https://github.com/vku2-open-source-2026/junctura-health/blob/main/docs/SUITE.md) để chạy thêm các ứng dụng chuyên môn. Chọn các phiên bản từ [manifest Suite](https://github.com/vku2-open-source-2026/junctura-health/blob/main/suite.json) của bản định dựng. Kiểm tra checksum của từng archive trước khi giải nén.
+Dùng [manifest đi kèm bản Health `v0.2.0`](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.2.0/suite.json) để chọn đúng các bản tải về. [Bộ ứng viên đã dựng thử](https://github.com/vku2-open-source-2026/junctura-health/blob/5f76dede99067c27c73e3d69fee834c73f6912d2/docs/SUITE.md) có bộ phiên bản riêng và đang chờ phát hành.
+
+## Junctura hoạt động thế nào
+
+```mermaid
+flowchart TB
+    subgraph L3["Tầng 3 · Y tế"]
+        direction LR
+        Health["Health<br/>Tích hợp và cung cấp pack"]
+        Apps["Clinic · Hospital · MyHealth<br/>Pharmacy · Insurance"]
+    end
+    Workspace["Tầng 2 · Workspace<br/>Hộp việc · Hồ sơ theo vai"]
+    Core["Tầng 1 · DX-OS<br/>Định danh · Phân quyền · Bản ghi và tệp<br/>Quy trình · Nhật ký"]
+    Console["Console<br/>Kiểm tra Core"]
+    Health -->|"Pack định nghĩa nghiệp vụ"| Workspace
+    Workspace -->|API| Core
+    Apps -->|API| Core
+    Console -.->|API quản trị| Core
+    classDef foundation stroke-width:2px
+    class Workspace,Core foundation
+```
+
+### Một ca chuyển tuyến trong Workspace
+
+Trạm y tế mở hồ sơ → bệnh viện nhận việc, tiếp nhận và khám → trạm y tế gửi phản hồi. Theo mã hồ sơ để xem lịch sử và đối soát các bước trên DX-OS.
+
+**Đã kiểm trên môi trường riêng ngày 30/11/2026, pack Health `0.1.0`.** Ca mẫu hoàn tất đủ ba bước và kiểm tra chuỗi nhật ký đạt. [Biên bản nghiệm thu](https://github.com/vku2-open-source-2026/junctura-workspace/blob/95d198e4d99d5657753d38a3bcc5d5c7feb2a517/evidence/20261130T181036Z/run-health.md)
+
+[Clinic → Hospital](https://github.com/vku2-open-source-2026/junctura-health/blob/5f76dede99067c27c73e3d69fee834c73f6912d2/docs/SUITE.md#luồng-chuyển-tuyến-để-demo) là kịch bản riêng. Hospital tra phiếu do Clinic lập bằng mã người bệnh và mã phiếu. Hồ sơ Workspace được mở trực tiếp trong Workspace.
 
 ## Kho mã nguồn
 
-| Repo | Vai trò |
-| --- | --- |
-| [DX-OS](https://github.com/vku2-open-source-2026/junctura-dxos) | Tầng 1. SSO, Gateway, quyền, dữ liệu cấu trúc và tệp, workflow, audit. Console là giao diện quản trị dùng API của lõi. |
-| [Workspace](https://github.com/vku2-open-source-2026/junctura-workspace) | Tầng 2. Hộp việc, hồ sơ liên đơn vị và đối soát vận hành. Gói ngành cung cấp biểu mẫu, vai và quy trình. |
-| [Health](https://github.com/vku2-open-source-2026/junctura-health) | Gói Y tế cho Workspace, bộ hợp đồng và dữ liệu giả lập dùng chung, hướng dẫn dựng Suite. |
-| [Clinic](https://github.com/vku2-open-source-2026/junctura-clinic) | Tiếp đón, khám, tiêm chủng và lập phiếu chuyển tuyến tại trạm y tế. |
-| [Hospital](https://github.com/vku2-open-source-2026/junctura-hospital) | Tra phiếu, tiếp nhận, khám, kê đơn và cung cấp dữ liệu chi phí để đối chiếu. |
-| [MyHealth](https://github.com/vku2-open-source-2026/junctura-myhealth) | Người bệnh xem và quản lý đồng thuận. Nhật ký truy cập dùng định danh đã xác minh trong Core. |
-| [Pharmacy](https://github.com/vku2-open-source-2026/junctura-pharmacy) | Xác minh đơn, kiểm tra cảnh báo dị ứng và ghi nhận phát thuốc. |
-| [Insurance](https://github.com/vku2-open-source-2026/junctura-insurance) | Đối chiếu chi phí và ghi nhận quyết định giám định trong ứng dụng bảo hiểm. |
+### Tầng 1 · Core
 
-Luồng **Clinic → Hospital** bắt đầu từ phiếu chuyển tuyến của Clinic. Hospital dùng mã người bệnh và mã phiếu để tra cứu qua Core. Luồng **Workspace bốn vai** bắt đầu bằng hồ sơ mở trong Workspace. Cả hai luồng dùng dữ liệu giả lập trong bộ mã nguồn.
+| Repo | Làm gì | Bắt đầu |
+| --- | --- | --- |
+| [DX-OS](https://github.com/vku2-open-source-2026/junctura-dxos) | Cung cấp API cho quyền, dữ liệu, quy trình và nhật ký. | [Bắt đầu nhanh](https://github.com/vku2-open-source-2026/junctura-dxos#bắt-đầu-nhanh) |
+
+### Tầng 2 · Workspace
+
+| Repo | Làm gì | Bắt đầu |
+| --- | --- | --- |
+| [Workspace](https://github.com/vku2-open-source-2026/junctura-workspace) | Giao việc và theo dõi hồ sơ liên đơn vị theo gói ngành. | [Runbook Workspace](https://github.com/vku2-open-source-2026/junctura-workspace/blob/main/docs/RUNBOOK.md) |
+
+### Tầng 3 · Health và các ứng dụng
+
+| Repo | Làm gì | Bắt đầu |
+| --- | --- | --- |
+| [Health](https://github.com/vku2-open-source-2026/junctura-health) | Tích hợp Suite, cung cấp pack, hợp đồng và dữ liệu giả lập. | [Hướng dẫn Suite](https://github.com/vku2-open-source-2026/junctura-health/blob/v0.2.0/docs/SUITE.md) |
+| [Clinic](https://github.com/vku2-open-source-2026/junctura-clinic) | Tiếp đón, khám và lập phiếu chuyển tuyến tại trạm. | [Bắt đầu nhanh](https://github.com/vku2-open-source-2026/junctura-clinic#bắt-đầu-nhanh) |
+| [Hospital](https://github.com/vku2-open-source-2026/junctura-hospital) | Tra phiếu, tiếp nhận, khám và kê đơn. | [Dựng từ mã nguồn](https://github.com/vku2-open-source-2026/junctura-hospital#build-từ-mã-nguồn) |
+| [MyHealth](https://github.com/vku2-open-source-2026/junctura-myhealth) | Người bệnh quản lý đồng thuận và xem lịch sử truy cập. | [Bắt đầu nhanh](https://github.com/vku2-open-source-2026/junctura-myhealth#bắt-đầu-nhanh) |
+| [Pharmacy](https://github.com/vku2-open-source-2026/junctura-pharmacy) | Xác minh đơn, kiểm tra cảnh báo dị ứng và ghi nhận phát thuốc. | [Bắt đầu nhanh](https://github.com/vku2-open-source-2026/junctura-pharmacy#bắt-đầu-nhanh) |
+| [Insurance](https://github.com/vku2-open-source-2026/junctura-insurance) | Đối chiếu chi phí và ghi nhận quyết định giám định. | [Bắt đầu nhanh](https://github.com/vku2-open-source-2026/junctura-insurance#bắt-đầu-nhanh) |
 
 ## Đóng góp
 
-Mỗi repo có hướng dẫn cài, kiểm thử, lịch sử thay đổi và mục Issues. Chọn repo theo chức năng trong bảng để báo lỗi hoặc gửi PR. Mã nguồn Junctura dùng [Apache License 2.0](https://github.com/vku2-open-source-2026/junctura-dxos/blob/main/LICENSE). Các thành phần bên thứ ba giữ giấy phép riêng, được liệt kê trong `THIRD-PARTY.md` của từng repo.
+Mã nguồn Junctura dùng [Apache License 2.0](../LICENSE). Xem [hướng dẫn đóng góp](https://github.com/vku2-open-source-2026/junctura-dxos/blob/main/CONTRIBUTING.md) và mở issue ở repo tương ứng trong bảng. Mỗi repo có `THIRD-PARTY.md` ghi giấy phép phụ thuộc.
