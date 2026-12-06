@@ -44,35 +44,11 @@ Bộ Y tế minh họa cách phối hợp đó. Trạm y tế chuyển tuyến, 
 
 ## Kiến trúc tổng thể
 
-```mermaid
-flowchart TB
-    subgraph T3["Tầng 3 · Gói và ứng dụng ngành"]
-        Pack["Health<br/>Pack, hợp đồng và thư viện"]
-        Apps["Clinic · Hospital · MyHealth<br/>Pharmacy · Insurance"]
-    end
-    subgraph T2["Tầng 2 · Không gian làm việc dùng chung"]
-        WS["Workspace<br/>Hồ sơ liên đơn vị và việc theo vai trò"]
-    end
-    subgraph T1["Tầng 1 · Nền tảng DX-OS"]
-        GW["Gateway"]
-        Core["Core<br/>Định danh, dữ liệu, quy trình và nhật ký"]
-        Console["Console quản trị"]
-        GW --> Core
-        Console --> GW
-    end
-    Pack -->|Pack v1| WS
-    Pack -->|Hợp đồng và thư viện| Apps
-    Apps -->|Hồ sơ và việc khi cần| WS
-    Apps -->|API và năng lực| GW
-    WS -->|API Core| GW
-
-    classDef industry fill:#e8f4f1,stroke:#478778,color:#173c34
-    classDef workspace fill:#eaf2fc,stroke:#527daf,color:#203958
-    classDef platform fill:#f1edf8,stroke:#7e6a9f,color:#392d50
-    class Pack,Apps industry
-    class WS workspace
-    class GW,Core,Console platform
-```
+<p align="center">
+  <a href="https://github.com/vku2-open-source-2026/.github/blob/main/docs/images/architecture-3tier.svg">
+    <img src="https://raw.githubusercontent.com/vku2-open-source-2026/.github/main/docs/images/architecture-3tier.svg" alt="Kiến trúc 3 tầng Junctura: Tầng 3 Gói và ứng dụng ngành Health, Tầng 2 Workspace và Provider HTTPS, Tầng 1 nền tảng DX-OS headless cùng các dịch vụ hạ tầng tự chủ" width="100%">
+  </a>
+</p>
 
 | Tầng | Repo | Trách nhiệm | Giao tiếp qua |
 | --- | --- | --- | --- |
