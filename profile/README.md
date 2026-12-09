@@ -45,8 +45,8 @@ Bộ Y tế minh họa cách phối hợp đó. Trạm y tế chuyển tuyến, 
 ## Kiến trúc tổng thể
 
 <p align="center">
-  <a href="https://github.com/vku2-open-source-2026/.github/blob/main/docs/images/architecture-3tier.svg">
-    <img src="https://raw.githubusercontent.com/vku2-open-source-2026/.github/main/docs/images/architecture-3tier.svg" alt="Kiến trúc 3 tầng Junctura: Tầng 3 Gói và ứng dụng ngành Health, Tầng 2 Workspace và Provider HTTPS, Tầng 1 nền tảng DX-OS headless cùng các dịch vụ hạ tầng tự chủ" width="100%">
+  <a href="https://github.com/vku2-open-source-2026/.github/blob/main/docs/images/architecture-3tier.png">
+    <img src="https://raw.githubusercontent.com/vku2-open-source-2026/.github/main/docs/images/architecture-3tier.png" alt="Kiến trúc 3 tầng Junctura: Tầng 3 Gói và ứng dụng ngành Health, Tầng 2 Workspace, Tầng 1 nền tảng DX-OS headless cùng hạ tầng nội bộ" width="100%">
   </a>
 </p>
 
